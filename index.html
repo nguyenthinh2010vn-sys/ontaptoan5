@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu ôn tập Toán 5 học kì I</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#173447;--blue:#145a85;--line:#cadce5;--green:#165a4b}
+body{margin:0;background:#edf5fa;color:var(--ink);font:1.08rem/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}
+header{background:#173f5a;color:#fff;border-radius:20px;padding:clamp(18px,4vw,30px)}
+h1,h2,p{margin:.4em 0}
+h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.2}
+h2{font-size:1.25rem}
+section{margin-top:16px;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,25px)}
+.actions,.options{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:9px 14px;font-weight:700;cursor:pointer}
+.secondary{background:#e7f0f5;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.choice{display:flex;align-items:center;gap:8px;padding:9px;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.choice:has(input:checked){background:#e8f4ff;border-color:#1a6a95}
+input[type=radio]{accent-color:var(--blue)}
+input[type=text],textarea{display:block;width:100%;max-width:46rem;margin-top:6px;padding:9px;border:2px solid #829eaf;border-radius:9px;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+:focus-visible{outline:3px solid #975a00;outline-offset:3px}
+#prompt,.preserve{white-space:pre-line}
+#status,.wrong{color:#923126}
+.right{color:var(--green)}
+.summary{font-weight:700;color:var(--green)}
+#progress{width:100%;height:10px;accent-color:var(--blue)}
+figure{margin:12px auto}
+figure img{display:block;width:min(390px,100%);margin:auto}
+details{border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin:8px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:480px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Phiếu ôn tập Toán 5 học kì I</h1><p>40 câu luyện tập và 14 bài toán có lời văn</p></header>
+<section id="home">
+<h2 id="homeTitle" tabindex="-1">Chọn phần luyện tập</h2>
+<p>Trả lời từng câu, sau đó nộp bài để xem kết quả và lời giải.</p>
+<div id="parts" class="actions"></div>
+</section>
+<section id="practice" hidden>
+<p id="position"></p>
+<progress id="progress" aria-label="Tiến độ làm bài"></progress>
+<h2 id="heading" tabindex="-1"></h2>
+<p id="prompt"></p>
+<figure id="figure" hidden><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAooAAADrCAIAAABhISANAAAQKElEQVR4nO3da4zdYx7A8Wdm2tJkG14UkVWEpKkIgir2BbJthLgvelNRJKTZCDYb23Wpti7bLHohDbur6lZGqRQvSCQNIl7QuEU2wtosbehud7cXoq3RnH1xOGZnptO5nPN/nv//+Xxe/Wecmf6STufrOf8zv2mr1WoBAEhJe+wBAICe5BkAkiPPAJAceQaA5MgzACRHnsnF/Pnz2/7fqFGj/vGPfwzww//973+PGTOmx2d4//33WzgxkDF5Jl9dXV133333AB983333ffPNNy2dB6Chzc89k5sbbrhh2bJl9euRI0d++umnhx12WP8f8p///Ofwww9v5Pnll18+66yzWjslkDenZzLV0dERBnyAXrx48TfffFP/EIACyDOZmjVrVv1i5cqVn3/+eT+P/O9///vAAw8cfPDBkydPLmQ0AHkmV7Nnzz7yyCNDCF1dXX/4wx/6eeTixYu//vrrm2++efTo0UVNB+ROnsnUiBEjbr/99vr1ypUrv/jiiz4ftmXLlgceeGDcuHHXXHNNgdMBuZNn8jVz5swJEyaEEL777rs9HaCXLFmyffv22267bdSoUcVOB2RNnslXR0fH/Pnz69ePPPLIhg0bejxg69at999//xFHHDF79uyCZwMyJ89kberUqcccc0zYwwF6yZIl27Ztmzdv3siRI2NMB+RLnslaW1vbggUL6tcrVqzofoDetm3bsmXLxo8f33iNN0Bh5JncXXTRRSeccEII4bvvvlu0aFHj/UuXLt22bdv8+fP9uDNQPHmGsHDhwvrFihUrNm7cGELYtm3b0qVLjz766GnTpkUdDciUPEM455xzTjnllBDCrl276gfoZcuWbd26deHChe3t/o0AEfjWAyGEcMcdd9QvHn744b/+9a9Lly49/vjjL7roorhTAdmSZwghhClTppx22mkhhF27dk2ePHnLli0LFy5sa2uLPReQKXmGHzQO0Js2bZo0adK5554bdx4gZ/IMPzjttNOmTJlSv26kGiCKEbEHgIQsX7583bp1o0ePPvPMM2PPAmRNnuEn48ePHz9+fOwpAEJbrVaLPQMUobOzc8aMGb3fv2PHjn333befD7zzzjtvu+22Pv/T5s2bx44d25z5ALpx7xkAkuP0DADJcXoGgOTIM/zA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L8yaNWvixImffPJJ7IkKVZ08L1q0qL5J7tprr62/5/vvv582bdqmTZv6fPxrr71Wf/xxxx3X0dFRv966dWtxEwNkbPr06fVvvNdff339PQ8++GDtR11dXV988cWKFSsOOeSQEMKHH344efLkzZs3Rx25UNXJc582bdo0ffr03bt3xx6EJPTzZNr69esbD/vtb3/b+wFnnXVWxMkhNyNGjBg3btxVV1319ttvH3TQQSGEjRs3LliwIPZcxalsnk8//fT6xeuvv37LLbfEHQaAoTn44IN//etf169Xr14dd5giVTbPd9111xlnnFG//uMf//jiiy9GHYck9PNk2sSJExsPu/fee7dv33722WeHEC677LKdO3fWarVXXnklztCQvRNPPLF+sXnz5nxuQVY2zx0dHc8880z9pkWtVrviiiv+/ve/xx6Kcvj8889/8YtfvPLKKwsWLHjyySf32Wef2BNB1rpvt8zndwlWNs8hhAMPPPC5554bNWpUCGHr1q2XXHLJzp07Yw9F6t56661JkyZ99tlnnZ2d8+bNiz0OEN599936xQEHHLDffvvFHaYwVc5zCOHkk0++//7769fvvffeddddF3ceErdq1apf/vKX7e3tr7322tSpU2OPA4Svvvpq+fLl9eus/lVWPM8hhGuvvfaqq66qXz/88MOPPfZY3HlIU61Wmzdv3qxZsyZMmPD2229PmjQp9kSQtd27d2/cuPGRRx45+eST//nPf4YQfv7zn99+++2x5ypO9fMcQli+fHnjlQVz5sz58MMP485Danbs2DFt2rQ77rjjvPPOe/PNN8eNGxd7IsjRnDlzGj/KWP/BqquvvnrDhg0hhGOPPXbdunUHHHBA7BmLk0We99133zVr1owdOzaEsGPHjksuuWT79u2xhyIVmzZtOv3005999tkbb7xx7dq1P/vZz2JPBIQQwj777HPIIYdccMEFTzzxxPr168ePHx97okJlkecQwmGHHfb00093dHSEED799NMrr7wy9kQk4YMPPjjppJPefffdP//5z4sXL25vz+VfBCSo+9awWq1WX+q5du3aWbNmjRw5MvZ0Rcvom9GUKVPuvPPO+vXzzz+/ePHiuPOQgoceemjjxo27d+/OalkgkL6M8hxCmDt37q9+9av69e9+97s333wz7jxE17jNfMstt9x6661xhwFoyCvPIYRHH310woQJ4cdfmPGvf/0r9kTE9Pvf/77xwv677rrrN7/5Tdx5AOqyy/OYMWOef/75MWPGhBC+/PLLGTNm+IUZOWtra/vLX/4ye/bs+ptLliyZM2dO9xVFAFFkl+cQwlFHHbVy5cr69bp16z766KO48xBXe3v7ihUrLr/88vqbDz300OzZs/1PGxBXjnkOIVx88cU33XRT7ClIRXt7+6OPPnrZZZfV33z88cdnzpzZ1dUVdyogZ5nmOYRw9913T548OfYUpKK9vf2xxx6bMWNG/c3Vq1dffPHFu3btijsVkK3q5Hnu3Ln1XTN/+tOfQginnnpq/c2PP/64z8d3dHR0dnYeeuihxY5Jujo6Op544onGUt+XXnrpvPPO+/bbb+NOBVXV2dlZ/y69bNmy+nsaW8O6/4LXbFUnz0MwduzYNWvW+HWBNHR0dKxaterSSy+tv/nqq6+effbZX3/9ddypgAxVJ8+LFi2q9aX+Y1R7MnHixJ07d37//feFzUniRowY8dRTTzV+Pv6NN96YMmXKli1b4k4F1TN9+vQ+v2nXarX169fHni6+Nj9DQj46Ozsbd5d7eOedd7o/n9bV1TV16tS1a9d2f8yRRx75t7/9raUTAtRV5/QMTTRy5MjVq1eff/75sQcBMuX0DADJcXoGgOTIMwAkR54BIDnyDADJkWcASI48A0By5BkAkiPPAJAceQaA5MgzACRHngEgOfIMAMmRZwBIjjwDQHLkGQCSI88AkBx5BoDkyDMAJOd/qCInGhpOiQsAAAAASUVORK5CYII=" alt="Tam giác MNP có chân đường vuông góc K nằm trên đoạn NP."></figure>
+<form id="form">
+<div id="work"></div>
+<p id="hint"></p>
+<p id="status" role="status"></p>
+<div class="actions">
+<button id="back" class="secondary" type="button">Câu trước</button>
+<button id="next" type="submit">Câu tiếp theo</button>
+<button class="secondary home" type="button">Chọn phần khác</button>
+</div>
+</form>
+</section>
+<section id="result" hidden>
+<h2 id="resultTitle" tabindex="-1">Kết quả</h2>
+<p class="summary" id="score"></p>
+<div id="review"></div>
+<div class="actions">
+<button id="retry" type="button">Làm lại phần này</button>
+<button class="secondary home" type="button">Chọn phần khác</button>
+</div>
+</section>
+</main>
+<script id="questions" type="application/json">[{"name": "Luyện tập", "items": [{"number": 1, "kind": "mc", "prompt": "Số gồm 4 chục, 9 đơn vị, 5 phần trăm và 7 phần nghìn là số nào?", "choices": ["49,57", "49,057", "49,507", "4,9057"], "answer": "49,057", "solution": "B. 49,057", "figure": false}, {"number": 2, "kind": "mc", "prompt": "Chữ số 8 trong số 36,482 có giá trị bằng bao nhiêu?", "choices": ["8", "0,8", "0,008", "0,08"], "answer": "0,08", "solution": "D. 0,08", "figure": false}, {"number": 3, "kind": "mc", "prompt": "Giá trị của 0,764 × 1 000 là bao nhiêu?", "choices": ["764", "76,4", "7,64", "7 640"], "answer": "764", "solution": "A. 764", "figure": false}, {"number": 4, "kind": "mc", "prompt": "Giá trị của 48,6 : 100 là bao nhiêu?", "choices": ["4,86", "0,0486", "0,486", "486"], "answer": "0,486", "solution": "C. 0,486", "figure": false}, {"number": 5, "kind": "mc", "prompt": "Phân số 437/100 viết dưới dạng hỗn số là số nào?", "choices": ["4 và 7/100", "4 và 37/100", "43 và 7/100", "3 và 47/100"], "answer": "4 và 37/100", "solution": "B. 4 và 37/100", "figure": false}, {"number": 6, "kind": "mc", "prompt": "Số thập phân nào bằng 63/1 000?", "choices": ["0,63", "6,3", "0,0063", "0,063"], "answer": "0,063", "solution": "D. 0,063", "figure": false}, {"number": 7, "kind": "mc", "prompt": "Làm tròn số 7,846 đến hàng phần trăm được số nào?", "choices": ["7,85", "7,84", "7,8", "7,9"], "answer": "7,85", "solution": "A. 7,85", "figure": false}, {"number": 8, "kind": "mc", "prompt": "Dãy số nào được xếp theo thứ tự từ bé đến lớn?", "choices": ["3,205 \u003c 3,25 \u003c 3,2", "3,25 \u003c 3,205 \u003c 3,2", "3,2 \u003c 3,205 \u003c 3,25", "3,2 \u003c 3,25 \u003c 3,205"], "answer": "3,2 \u003c 3,205 \u003c 3,25", "solution": "C. 3,2 \u003c 3,205 \u003c 3,25", "figure": false}, {"number": 9, "kind": "mc", "prompt": "Trong hình bên dưới, đường cao MK của tam giác MNP tương ứng với cạnh đáy nào?", "choices": ["MN", "MP", "NP", "NK"], "answer": "NP", "solution": "C. NP", "figure": true}, {"number": 10, "kind": "mc", "prompt": "Một đĩa tròn có đường kính 0,6 m. Chu vi đĩa là bao nhiêu?", "choices": ["0,942 m", "1,884 m", "3,768 m", "18,84 m"], "answer": "1,884 m", "solution": "B. 1,884 m", "figure": false}, {"number": 11, "kind": "tf", "prompt": "Làm tròn số 18,764 đến hàng phần mười được 18,7.", "choices": ["Đúng", "Sai"], "answer": "Sai", "solution": "S. Làm tròn được 18,8."}, {"number": 12, "kind": "tf", "prompt": "Số 6,070 bằng số 6,07.", "choices": ["Đúng", "Sai"], "answer": "Đúng", "solution": "Đ. Có thể bỏ chữ số 0 ở tận cùng bên phải phần thập phân."}, {"number": 13, "kind": "tf", "prompt": "Hình tròn bán kính 0,35 m có chu vi 2,198 m.", "choices": ["Đúng", "Sai"], "answer": "Đúng", "solution": "Đ. Chu vi là 0,35 × 2 × 3,14 = 2,198 (m)."}, {"number": 14, "kind": "tf", "prompt": "Tam giác có độ dài cạnh đáy 12 cm, chiều cao tương ứng 5 cm thì có diện tích 60 cm².", "choices": ["Đúng", "Sai"], "answer": "Sai", "solution": "S. Diện tích là 12 × 5 : 2 = 30 (cm²)."}, {"number": 15, "kind": "tf", "prompt": "0,72 ha bằng 720 m².", "choices": ["Đúng", "Sai"], "answer": "Sai", "solution": "S. 0,72 ha = 7 200 m²."}, {"number": 16, "kind": "tf", "prompt": "Hình thang có hai đáy dài 9 cm và 7 cm, chiều cao 4 cm thì có diện tích 32 cm².", "choices": ["Đúng", "Sai"], "answer": "Đúng", "solution": "Đ. Diện tích là (9 + 7) × 4 : 2 = 32 (cm²)."}, {"number": 17, "prompt": "24,7 dm² = …………… cm².", "solution": "2 470 cm²", "kind": "number", "answer": 2470, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 18, "prompt": "6 tấn 8 yến = …………… tấn.", "solution": "6,08 tấn", "kind": "number", "answer": 6.08, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 19, "prompt": "5 m 7 cm = …………… m.", "solution": "5,07 m", "kind": "number", "answer": 5.07, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 20, "prompt": "3,08 kg = …………… g.", "solution": "3 080 g", "kind": "number", "answer": 3080, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 21, "prompt": "0,36 km² = …………… ha.", "solution": "36 ha", "kind": "number", "answer": 36, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 22, "prompt": "8 m² 4 dm² = …………… m².", "solution": "8,04 m²", "kind": "number", "answer": 8.04, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 23, "prompt": "9 250 m² = …………… ha.", "solution": "0,925 ha", "kind": "number", "answer": 0.925, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 24, "prompt": "2 giờ 15 phút = …………… phút.", "solution": "135 phút", "kind": "number", "answer": 135, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 25, "prompt": "Viết cách đọc số 26,014. ………………………………………………………", "solution": "Hai mươi sáu phẩy không một bốn.", "kind": "write"}, {"number": 26, "prompt": "Điền dấu >, \u003c hoặc =.   12,306 ………… 12,36.", "solution": "\u003c", "kind": "sign", "choices": [">", "\u003c", "="], "answer": "\u003c"}, {"number": 27, "prompt": "Viết một số thập phân lớn hơn 4,52 và bé hơn 4,53.", "solution": "Ví dụ 4,525.", "kind": "range"}, {"number": 28, "prompt": "Hình tròn bán kính 0,2 m có diện tích …………… m².", "solution": "0,1256 m²", "kind": "number", "answer": 0.1256, "hint": "Em chỉ nhập số. Đơn vị đã có trong đề."}, {"number": 29, "prompt": "Đặt tính rồi tính.   48,67 + 9,85", "solution": "58,52", "kind": "number", "answer": 58.52, "hint": "Em đặt tính ra nháp rồi nhập kết quả."}, {"number": 30, "prompt": "Đặt tính rồi tính.   92,4 − 37,68", "solution": "54,72", "kind": "number", "answer": 54.72, "hint": "Em đặt tính ra nháp rồi nhập kết quả."}, {"number": 31, "prompt": "Đặt tính rồi tính.   4,36 × 2,5", "solution": "10,9", "kind": "number", "answer": 10.9, "hint": "Em đặt tính ra nháp rồi nhập kết quả."}, {"number": 32, "prompt": "Đặt tính rồi tính.   91,8 : 27", "solution": "3,4", "kind": "number", "answer": 3.4, "hint": "Em đặt tính ra nháp rồi nhập kết quả."}, {"number": 33, "prompt": "Đặt tính rồi tính.   6,72 : 1,6", "solution": "4,2", "kind": "number", "answer": 4.2, "hint": "Em đặt tính ra nháp rồi nhập kết quả."}, {"number": 34, "prompt": "Tính bằng cách thuận tiện.   0,46 × 3,7 + 0,46 × 6,3", "solution": "0,46 × (3,7 + 6,3) = 0,46 × 10 = 4,6.", "kind": "number", "answer": 4.6}, {"number": 35, "prompt": "Tính bằng cách thuận tiện.   7,85 + 3,46 + 2,15 + 6,54", "solution": "(7,85 + 2,15) + (3,46 + 6,54) = 10 + 10 = 20.", "kind": "number", "answer": 20}, {"number": 36, "prompt": "Tính giá trị biểu thức.   65 420 − 2 880 : 24", "solution": "65 420 − 120 = 65 300.", "kind": "number", "answer": 65300}, {"number": 37, "prompt": "Tính giá trị biểu thức.   (18,6 − 7,4) × 2,5", "solution": "11,2 × 2,5 = 28.", "kind": "number", "answer": 28}, {"number": 38, "prompt": "Tính.   5/6 + 3/8", "solution": "20/24 + 9/24 = 29/24.", "kind": "number", "answer": 1.2083333333333333, "hint": "Em có thể nhập phân số dưới dạng 5/6."}, {"number": 39, "prompt": "Tính.   7/9 − 5/12", "solution": "28/36 − 15/36 = 13/36.", "kind": "number", "answer": 0.3611111111111111, "hint": "Em có thể nhập phân số dưới dạng 5/6."}, {"number": 40, "prompt": "Tính.   3/5 × 7/9", "solution": "21/45 = 7/15.", "kind": "number", "answer": 0.4666666666666667, "hint": "Em có thể nhập phân số dưới dạng 5/6."}]}, {"name": "Toán có lời văn", "items": [{"number": 1, "kind": "story", "prompt": "Một luống hoa hình tam giác có độ dài cạnh đáy 18 m. Chiều cao tương ứng ngắn hơn cạnh đáy 6 m. Tính diện tích luống hoa.", "solution": "Chiều cao: 18 − 6 = 12 (m).\nDiện tích: 18 × 12 : 2 = 108 (m²).\nĐáp số 108 m²."}, {"number": 2, "kind": "story", "prompt": "Một tấm biển trang trí hình tam giác có độ dài cạnh đáy 36 cm. Chiều cao tương ứng ngắn hơn cạnh đáy 12 cm. Tính diện tích tấm biển.", "solution": "Chiều cao: 36 − 12 = 24 (cm).\nDiện tích: 36 × 24 : 2 = 432 (cm²).\nĐáp số 432 cm²."}, {"number": 3, "kind": "story", "prompt": "Một dải trang trí gồm 6 miếng giấy hình thang bằng nhau, ghép sát nhau. Mỗi miếng có đáy lớn 24 cm, đáy bé bằng 3/4 đáy lớn và chiều cao 10 cm. Tính diện tích dải trang trí.", "solution": "Đáy bé: 24 × 3/4 = 18 (cm).\nTổng độ dài hai đáy: 24 + 18 = 42 (cm).\nDiện tích mỗi miếng: 42 × 10 : 2 = 210 (cm²).\nDiện tích dải trang trí: 210 × 6 = 1 260 (cm²).\nĐáp số 1 260 cm²."}, {"number": 4, "kind": "story", "prompt": "Một tấm pa-nô được ghép từ 8 mảnh hình thang bằng nhau, ghép sát nhau. Mỗi mảnh có đáy lớn 35 cm, đáy bé bằng 4/7 đáy lớn và chiều cao 12 cm. Tính diện tích tấm pa-nô.", "solution": "Đáy bé: 35 × 4/7 = 20 (cm).\nTổng độ dài hai đáy: 35 + 20 = 55 (cm).\nDiện tích mỗi mảnh: 55 × 12 : 2 = 330 (cm²).\nDiện tích tấm pa-nô: 330 × 8 = 2 640 (cm²).\nĐáp số 2 640 cm²."}, {"number": 5, "kind": "story", "prompt": "Một khu vườn rộng 1,8 ha. Người ta dành 1/5 diện tích để trồng cây dược liệu. Hỏi diện tích trồng cây dược liệu là bao nhiêu mét vuông?", "solution": "Đổi 1,8 ha = 18 000 m².\nDiện tích trồng cây dược liệu: 18 000 × 1/5 = 3 600 (m²).\nĐáp số 3 600 m²."}, {"number": 6, "kind": "story", "prompt": "Một trang trại rộng 3,6 ha. Người ta dành 3/8 diện tích để trồng cỏ. Hỏi diện tích trồng cỏ là bao nhiêu mét vuông?", "solution": "Đổi 3,6 ha = 36 000 m².\nDiện tích trồng cỏ: 36 000 × 3/8 = 13 500 (m²).\nĐáp số 13 500 m²."}, {"number": 7, "kind": "story", "prompt": "Một khu đất hình thang có hai đáy dài 36 m và 24 m, chiều cao 20 m. Người ta dành 2/5 diện tích để làm vườn ươm, phần còn lại để trồng hoa. Tính diện tích trồng hoa.", "solution": "Tổng độ dài hai đáy: 36 + 24 = 60 (m).\nDiện tích khu đất: 60 × 20 : 2 = 600 (m²).\nDiện tích vườn ươm: 600 × 2/5 = 240 (m²).\nDiện tích trồng hoa: 600 − 240 = 360 (m²).\nĐáp số 360 m²."}, {"number": 8, "kind": "story", "prompt": "Một khu đất hình thang có hai đáy dài 42 m và 30 m, chiều cao 18 m. Người ta dành 1/3 diện tích để làm lối đi và sân, phần còn lại để trồng cây. Tính diện tích trồng cây.", "solution": "Tổng độ dài hai đáy: 42 + 30 = 72 (m).\nDiện tích khu đất: 72 × 18 : 2 = 648 (m²).\nDiện tích lối đi và sân: 648 × 1/3 = 216 (m²).\nDiện tích trồng cây: 648 − 216 = 432 (m²).\nĐáp số 432 m²."}, {"number": 9, "kind": "story", "prompt": "Có 48 cuốn sổ được xếp đều vào 8 hộp.\na) Hỏi 7 hộp như vậy có bao nhiêu cuốn sổ?\nb) Nếu mỗi cuốn giá 7 500 đồng thì mua 3 hộp như vậy hết bao nhiêu tiền?", "solution": "Mỗi hộp: 48 : 8 = 6 (cuốn).\na) Số sổ trong 7 hộp: 6 × 7 = 42 (cuốn).\nSố sổ trong 3 hộp: 6 × 3 = 18 (cuốn).\nb) Số tiền: 18 × 7 500 = 135 000 (đồng).\nĐáp số a) 42 cuốn sổ. b) 135 000 đồng."}, {"number": 10, "kind": "story", "prompt": "Có 45 quả bóng bàn được chia đều vào 9 túi.\na) Hỏi 6 túi như vậy có bao nhiêu quả bóng bàn?\nb) Nếu mỗi quả giá 6 500 đồng thì mua 4 túi như vậy hết bao nhiêu tiền?", "solution": "Mỗi túi: 45 : 9 = 5 (quả).\na) Số bóng trong 6 túi: 5 × 6 = 30 (quả).\nSố bóng trong 4 túi: 5 × 4 = 20 (quả).\nb) Số tiền: 20 × 6 500 = 130 000 (đồng).\nĐáp số a) 30 quả bóng bàn. b) 130 000 đồng."}, {"number": 11, "kind": "story", "prompt": "Ba tổ chuẩn bị gạo để đóng túi. Tổ Một có 24 kg gạo. Tổ Hai có số gạo bằng 3/2 số gạo của tổ Một. Tổ Ba có ít hơn tổ Hai 9 kg. Mỗi túi đựng 3 kg gạo. Hỏi cả ba tổ đóng được bao nhiêu túi gạo?", "solution": "Tổ Hai có: 24 × 3/2 = 36 (kg).\nTổ Ba có: 36 − 9 = 27 (kg).\nCả ba tổ có: 24 + 36 + 27 = 87 (kg).\nSố túi gạo: 87 : 3 = 29 (túi).\nĐáp số 29 túi gạo."}, {"number": 12, "kind": "story", "prompt": "Ba nhóm chuẩn bị nước trái cây cho ngày hội. Nhóm Một có 18 lít. Nhóm Hai có số lít bằng 4/3 số lít của nhóm Một. Nhóm Ba có ít hơn nhóm Hai 7 lít. Cứ 1 lít rót được 5 cốc. Hỏi cả ba nhóm rót được bao nhiêu cốc?", "solution": "Nhóm Hai có: 18 × 4/3 = 24 (lít).\nNhóm Ba có: 24 − 7 = 17 (lít).\nCả ba nhóm có: 18 + 24 + 17 = 59 (lít).\nSố cốc: 59 × 5 = 295 (cốc).\nĐáp số 295 cốc."}, {"number": 13, "kind": "story", "prompt": "Sàn một phòng đọc hình chữ nhật dài 6 m, rộng 4,8 m. Người ta lát sàn bằng gạch hình vuông cạnh 40 cm, giá 32 000 đồng một viên. Bỏ qua khe gạch và hao hụt.\na) Tính diện tích sàn.\nb) Tính số viên gạch cần dùng.\nc) Tính số tiền mua gạch.", "solution": "a) Diện tích sàn: 6 × 4,8 = 28,8 (m²).\nĐổi 40 cm = 0,4 m. Diện tích một viên: 0,4 × 0,4 = 0,16 (m²).\nb) Số viên gạch: 28,8 : 0,16 = 180 (viên).\nc) Tiền mua gạch: 180 × 32 000 = 5 760 000 (đồng).\nĐáp số a) 28,8 m². b) 180 viên. c) 5 760 000 đồng."}, {"number": 14, "kind": "story", "prompt": "Sàn một phòng sinh hoạt hình chữ nhật dài 7,5 m, rộng 5 m. Gạch lát là hình vuông cạnh 50 cm, giá 48 000 đồng một viên. Bỏ qua khe gạch và hao hụt.\na) Tính diện tích sàn.\nb) Tính số viên gạch cần dùng.\nc) Tính số tiền mua gạch.", "solution": "a) Diện tích sàn: 7,5 × 5 = 37,5 (m²).\nĐổi 50 cm = 0,5 m. Diện tích một viên: 0,5 × 0,5 = 0,25 (m²).\nb) Số viên gạch: 37,5 : 0,25 = 150 (viên).\nc) Tiền mua gạch: 150 × 48 000 = 7 200 000 (đồng).\nĐáp số a) 37,5 m². b) 150 viên. c) 7 200 000 đồng."}]}]</script>
+<script>
+const get = id => document.getElementById(id);
+const parts = JSON.parse(get('questions').textContent);
+const drafts = parts.map(group => Array(group.items.length).fill(''));
+let part = 0;
+let index = 0;
+const current = () => parts[part].items[index];
+
+function show(section) {
+  for (const id of ['home','practice','result']) get(id).hidden = id !== section;
+}
+function start(n, reset = false) {
+  part = n;
+  if (reset) drafts[n].fill('');
+  const openIndex = drafts[n].findIndex(answer => !answer);
+  index = openIndex < 0 ? parts[n].items.length - 1 : openIndex;
+  show('practice');
+  render();
+}
+function titleFor(q) {
+  return (q.kind === 'story' ? 'Bài ' : 'Câu ') + q.number;
+}
+function render() {
+  const q = current();
+  const saved = drafts[part][index];
+  const count = parts[part].items.length;
+  get('position').textContent = parts[part].name + ' · ' + (index + 1) + '/' + count;
+  get('progress').max = count;
+  get('progress').value = drafts[part].filter(Boolean).length;
+  get('heading').textContent = titleFor(q);
+  get('prompt').textContent = q.prompt;
+  get('figure').hidden = !q.figure;
+  get('status').textContent = '';
+  get('hint').textContent = q.kind === 'story'
+    ? 'Viết lời giải, phép tính và đáp số. Sau khi nộp, em đối chiếu với lời giải mẫu.'
+    : q.kind === 'write' ? 'Viết cách đọc bằng chữ.' : q.hint || '';
+  get('back').disabled = index === 0;
+  get('next').textContent = index === count - 1 ? 'Nộp phần này' : 'Câu tiếp theo';
+  const work = get('work');
+  work.className = q.choices ? 'options' : '';
+  work.replaceChildren();
+
+  if (q.choices) {
+    q.choices.forEach((choice,i) => {
+      const label = document.createElement('label');
+      label.className = 'choice';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'choice';
+      input.value = choice;
+      input.checked = saved === choice;
+      label.append(input, q.kind === 'mc' ? 'ABCD'[i] + '. ' + choice : choice);
+      work.append(label);
+    });
+  } else {
+    const label = document.createElement('label');
+    const input = document.createElement(q.kind === 'story' ? 'textarea' : 'input');
+    input.id = 'answer';
+    label.htmlFor = input.id;
+    label.textContent = q.kind === 'story' ? 'Bài giải của em' : 'Câu trả lời của em';
+    if (q.kind !== 'story') input.type = 'text';
+    input.autocomplete = 'off';
+    input.value = saved;
+    label.append(input);
+    work.append(label);
+  }
+  get('heading').focus();
+}
+function readAnswer() {
+  return get('answer')?.value.trim() || get('work').querySelector('input:checked')?.value || '';
+}
+function readNumber(text) {
+  const clean = text.trim();
+  const grouped = clean.replace(/^(\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?=[,.]|$)/, digits => digits.replace(/\s/g,''));
+  if (/^\d+(?:[,.]\d+)?$/.test(grouped)) return Number(grouped.replace(',','.'));
+  const fraction = clean.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);
+  if (fraction && Number(fraction[3]) > 0) return Number(fraction[1] || 0) + Number(fraction[2]) / Number(fraction[3]);
+  return null;
+}
+function check(q,answer) {
+  if (q.kind === 'story' || q.kind === 'write') return null;
+  if (q.kind === 'range') {
+    const n = readNumber(answer);
+    return n !== null && n > 4.52 && n < 4.53;
+  }
+  if (q.kind === 'number') {
+    const n = readNumber(answer);
+    return n !== null && Math.abs(n - q.answer) < 1e-10;
+  }
+  return answer === q.answer;
+}
+function grade() {
+  const review = get('review');
+  review.replaceChildren();
+  let correct = 0;
+  let graded = 0;
+  parts[part].items.forEach((q,i) => {
+    const answer = drafts[part][i];
+    const right = check(q,answer);
+    if (right !== null) graded++;
+    if (right) correct++;
+    const detail = document.createElement('details');
+    const summary = document.createElement('summary');
+    const prompt = document.createElement('p');
+    const response = document.createElement('p');
+    const sample = document.createElement('p');
+    summary.textContent = titleFor(q) + ' · ' + (right === null ? 'Đối chiếu' : right ? 'Đúng' : 'Cần sửa');
+    summary.className = right === null ? '' : right ? 'right' : 'wrong';
+    detail.open = right !== true;
+    prompt.textContent = q.prompt;
+    response.textContent = 'Em trả lời — ' + answer;
+    sample.textContent = (right === null ? 'Bài tham khảo' : 'Đáp án') + '\n' + q.solution;
+    for (const p of [prompt,response,sample]) p.className = 'preserve';
+    detail.append(summary,prompt,response,sample);
+    review.append(detail);
+  });
+  get('resultTitle').textContent = parts[part].name;
+  get('score').textContent = graded
+    ? 'Em làm đúng ' + correct + '/' + graded + ' câu chấm tự động.' +
+      (graded < parts[part].items.length ? ' Câu viết cách đọc có đáp án để đối chiếu.' : '')
+    : 'Em đã hoàn thành ' + parts[part].items.length + ' bài. Mở từng bài để đối chiếu lời giải.';
+  show('result');
+  get('resultTitle').focus();
+}
+
+get('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = readAnswer();
+  const q = current();
+  const needsNumber = q.kind === 'number' || q.kind === 'range';
+  if (!answer || (needsNumber && readNumber(answer) === null)) {
+    get('status').textContent = q.choices ? 'Em chọn một đáp án nhé.'
+      : needsNumber ? 'Em nhập một số. Với phân số, em có thể gõ dạng 5/6.'
+      : 'Em hãy viết câu trả lời trước khi nộp.';
+    get('work').querySelector('input, textarea').focus();
+    return;
+  }
+  drafts[part][index] = answer;
+  if (index === parts[part].items.length - 1) grade();
+  else {
+    index++;
+    render();
+  }
+});
+get('form').addEventListener('input', () => get('status').textContent = '');
+get('back').addEventListener('click', () => {
+  index--;
+  render();
+});
+get('retry').addEventListener('click', () => start(part, true));
+document.querySelectorAll('button.home').forEach(button => button.addEventListener('click', () => {
+  show('home');
+  get('homeTitle').focus();
+}));
+parts.forEach((group,i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = group.name + ' · ' + group.items.length + (i ? ' bài' : ' câu');
+  button.addEventListener('click', () => start(i));
+  get('parts').append(button);
+});
+</script>
+</body>
+</html>
